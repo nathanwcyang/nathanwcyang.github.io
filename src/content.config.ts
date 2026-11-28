@@ -21,10 +21,7 @@ const projectSchema = ({ image }: { image: ImageFn }) => z.object({
     tagline: z.string(),
     // Cover for the home card; falls back to heroImage
     cardImage: image().optional(),
-    // Screen-reader description of cardImage (required with it)
-    cardAlt: z.string().optional(),
-}).refine((p) => !p.heroImage || p.heroAlt, { message: "heroAlt is required when heroImage is set", path: ["heroAlt"] })
-  .refine((p) => !p.cardImage || p.cardAlt, { message: "cardAlt is required when cardImage is set", path: ["cardAlt"] });
+}).refine((p) => !p.heroImage || p.heroAlt, { message: "heroAlt is required when heroImage is set", path: ["heroAlt"] });
 
 export type ProjectSchema = z.infer<ReturnType<typeof projectSchema>>;
 

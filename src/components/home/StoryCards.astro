@@ -19,7 +19,6 @@ const { projects } = Astro.props;
 <div data-story-track class="flex h-80 gap-3 sm:h-100 lg:h-115">
   {projects.map((p, i) => {
     const image = p.data.cardImage ?? p.data.heroImage;
-    const alt = p.data.cardImage ? p.data.cardAlt : p.data.heroAlt;
     return (
       <a
         data-story-card
@@ -29,7 +28,8 @@ const { projects } = Astro.props;
       >
         {image && (
           <>
-            <Image src={image} alt={alt ?? ""} widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover" />
+            {/* Decorative: the title and tagline already name the link */}
+            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover" />
             {/* Text sits on an arbitrary photo, so it is white over a dark fade rather than a theme colour */}
             <span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></span>
           </>

@@ -195,13 +195,14 @@
 }
 
 /* Home page story cards (StoryCards.astro, whose script only rewrites data-pos).
-   Position 0 is the wide active card; width and flex order both follow data-pos. */
+   Position 0 is the wide active card. Only width follows data-pos: cards keep their DOM order so
+   the tab order matches what's on screen, and the chosen card grows in place. */
 @layer components {
   /* Same curve as the top bar; --ease-out there is scoped to [data-morph] */
   [data-story-track] { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
-  [data-story-card][data-pos="0"] { width: 82%; order: 0; }
-  [data-story-card][data-pos="1"] { width: 13%; order: 1; }
-  [data-story-card][data-pos="2"] { width: 5%; order: 2; }
+  [data-story-card][data-pos="0"] { width: 82%; }
+  [data-story-card][data-pos="1"] { width: 13%; }
+  [data-story-card][data-pos="2"] { width: 5%; }
   @media (min-width: 640px) {
     [data-story-card][data-pos="0"] { width: 74%; }
     [data-story-card][data-pos="1"] { width: 15%; }

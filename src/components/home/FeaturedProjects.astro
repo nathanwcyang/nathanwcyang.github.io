@@ -7,7 +7,7 @@ import { getSortedProjects } from "../../lib/projects";
 const projects = (await getSortedProjects()).slice(0, 3);
 ---
 
-<Section id="projects" title="Projects" subtitle="What I've been working on :)">
+<Section id="projects" title="Projects">
   <StoryCards projects={projects} />
   <a href="/projects" class="mt-8 inline-flex items-center gap-1 font-semibold text-accent hover:underline">View all projects <span aria-hidden="true">→</span></a>
 </Section>

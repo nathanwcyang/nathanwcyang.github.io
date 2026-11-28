@@ -37,7 +37,7 @@ test("hero: photo, name, title, location, email and LinkedIn", () => {
   const h = flat(section(html("/"), "hero"));
   assert.match(h, /<h1[^>]*>Nathan Yang<\/h1>/);
   assert.match(h, /<img[^>]*alt="Nathan Yang[^"]+"/, "photo with alt text");
-  for (const s of ["Doctor of Pharmacy Student", "Based in Mississauga, Ontario", "mailto:nwyang@uwaterloo.ca", "linkedin.com/in/nathanwcyang", ">Email<", ">LinkedIn<"])
+  for (const s of ["Doctor of Pharmacy Student", "Mississauga, ON", "mailto:nwyang@uwaterloo.ca", "linkedin.com/in/nathanwcyang", ">Email<", ">LinkedIn<"])
     assert.ok(h.includes(s), `missing: ${s}`);
   for (const s of [
     "I'm a third-year PharmD student with a background in specialty, community and hospital pharmacy.",
@@ -58,11 +58,11 @@ test("no GitHub, phone number, street address or Maps link anywhere", () => {
 test("projects: story cards with title, tagline, image; no description or tag", () => {
   const s = flat(section(html("/"), "projects"));
   assert.match(s, /<h2[^>]*>Projects<\/h2>/);
-  assert.ok(s.includes("What I've been working on :)"), "subtitle");
+  assert.ok(!s.includes("What I've been working on"), "no subtitle");
   const cards = [...s.matchAll(/<a[^>]*data-story-card[^>]*href="\/projects\/([a-z0-9-]+)"|<a[^>]*href="\/projects\/([a-z0-9-]+)"[^>]*data-story-card/g)].map((m) => m[1] ?? m[2]);
   assert.deepEqual(cards, ["rxcounsel"], "one card per project, no repeats");
   assert.ok(s.includes(">RxCounsel<") && s.includes("AI clinical counselling tool"), "title and tagline");
-  assert.match(s, /<img[^>]*alt="RxCounsel's input form/, "card image with heroAlt");
+  assert.match(s, /<img[^>]*\salt(="")?[\s>]/, "decorative card image: the title names the link");
   assert.ok(!s.includes("saved roughly"), "no description on the card");
   assert.ok(!s.includes(">Pharmacy<"), "no category tag");
   assert.ok(!/<[a-z]+[^>]*data-story-(prev|next)/.test(s), "no arrows with one project");
