@@ -35,7 +35,7 @@ Never put Nathan's phone number or home address on the site.
 
 ## Design
 
-Layout follows [react-portfolio-template](https://github.com/yujisatojr/react-portfolio-template) (MIT), rebuilt in Astro. Components come from Astryx with a custom **ayu** theme (ayu light colours, Atkinson Hyperlegible Next, 16px base text). Fonts, text sizes and colours follow `docs/design/typography.md`.
+Layout follows [react-portfolio-template](https://github.com/yujisatojr/react-portfolio-template) (MIT), rebuilt in Astro. Components come from Astryx with a custom **ayu** theme (ayu light colours, Atkinson Hyperlegible Next, 15px base text). Fonts, text sizes and colours follow `docs/design/typography.md`.
 
 - Only `src/components/ui/` imports Astryx. Pages and sections use those wrappers, so the component library can be swapped later.
 - Tailwind handles page layout, so the Astryx guide's "No <div>" and "no arbitrary values" rules apply only inside `src/components/ui/`. Every wrapper renders inside `Themed` (the ayu `<Theme>` from the generated `src/astryx-themes.ts`, which also loads the theme CSS), because Astro renders each React component separately. `src/styles/global.css` must stay the first stylesheet, for its `@layer` order. Before shipping, run `pnpm check` (types), `pnpm test` and `pnpm exec astryx doctor --built .`.
