@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "astro build && node --test tests/*.test.mjs",
-    "check": "astro check"
+    "check": "astro check",
+    "shoot": "astro build && node scripts/shoot.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -34,6 +35,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "ayu": "9.1.0",
+    "playwright-core": "^1.65.1",
     "typescript": "^6.0.3"
   },
   "pnpm": {
