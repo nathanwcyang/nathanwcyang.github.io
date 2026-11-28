@@ -245,3 +245,14 @@ test("#61 project screenshot has a neutral outline, not the tinted border", () =
   assert.match(img, /outline-black\/10/);
   assert.ok(!/<img[^>]*border-border/.test(img), "tinted border still on the image");
 });
+
+// #65: spacing and type roles (docs/superpowers/plans/2026-11-28-spacing-and-type-roles.md)
+test("#65 sections are separated by space, not divider lines", () => {
+  const h = html("/");
+  for (const id of ["projects", "experience", "education", "skills"]) {
+    const open = h.match(new RegExp(`<section[^>]*\\sid="${id}"[^>]*>`))[0];
+    assert.ok(!/border-t/.test(open), `#${id} still draws a divider`);
+  }
+  assert.match(h.match(/<section[^>]*\sid="hero"[^>]*>/)[0], /\bpb-12\b/, "hero bottom padding stacks on the section's");
+  assert.match(h, /group-last:pb-0/, "last timeline entry still adds pb-8 under the section's padding");
+});
