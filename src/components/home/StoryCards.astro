@@ -28,8 +28,8 @@ const { projects } = Astro.props;
       >
         {image && (
           <>
-            {/* Decorative: the title names the link. Dimmed to half brightness so the white title stands out */}
-            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover brightness-50" />
+            {/* Decorative: the title names the link. Dimmed to 40% so the white title clears 4.5:1 even over white (about 5.7:1) */}
+            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover brightness-40" />
             {/* Text sits on an arbitrary photo, so it is white over a dark fade rather than a theme colour */}
             <span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></span>
           </>
