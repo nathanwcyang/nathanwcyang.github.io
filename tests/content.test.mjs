@@ -256,3 +256,9 @@ test("#65 sections are separated by space, not divider lines", () => {
   assert.match(h.match(/<section[^>]*\sid="hero"[^>]*>/)[0], /\bpb-12\b/, "hero bottom padding stacks on the section's");
   assert.match(h, /group-last:pb-0/, "last timeline entry still adds pb-8 under the section's padding");
 });
+test("#65 body text has one line-height, from the theme", () => {
+  const c = css();
+  assert.match(c, /body\{[^}]*line-height:var\(--text-body-leading\)/, "body line-height is hard-coded");
+  assert.match(c, /\.prose\{[^}]*line-height:var\(--text-body-leading\)/, "write-ups use prose's own 1.75");
+  assert.ok(!/\bprose-lg\b/.test(html("/projects/rxcounsel")), "write-up still 18px while its paragraphs are 16px");
+});
