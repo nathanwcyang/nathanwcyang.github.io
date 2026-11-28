@@ -16,7 +16,7 @@ const projects = (await getSortedProjects()).slice(0, 3);
         <Card>
           <div class="flex h-full flex-col gap-3">
             <Icon icon={CATEGORY[p.data.category].icon} size="lg" color="accent" />
-            <h3 class="text-xl font-bold">
+            <h3 class="type-heading">
               <a href={`/projects/${p.id}`} class="hover:underline">{p.data.title}</a>
             </h3>
             <p class="grow text-secondary">{p.data.description}</p>

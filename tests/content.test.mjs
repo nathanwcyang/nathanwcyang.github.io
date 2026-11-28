@@ -245,3 +245,57 @@ test("#61 project screenshot has a neutral outline, not the tinted border", () =
   assert.match(img, /outline-black\/10/);
   assert.ok(!/<img[^>]*border-border/.test(img), "tinted border still on the image");
 });
+
+// #65: spacing and type roles (docs/superpowers/plans/2026-11-28-spacing-and-type-roles.md)
+test("#65 sections are separated by space, not divider lines", () => {
+  const h = html("/");
+  for (const id of ["projects", "experience", "education", "skills"]) {
+    const open = h.match(new RegExp(`<section[^>]*\\sid="${id}"[^>]*>`))[0];
+    assert.ok(!/border-t/.test(open), `#${id} still draws a divider`);
+  }
+  assert.match(h.match(/<section[^>]*\sid="hero"[^>]*>/)[0], /\bpb-12\b/, "hero bottom padding stacks on the section's");
+  assert.match(h, /group-last:pb-0/, "last timeline entry still adds pb-8 under the section's padding");
+});
+test("#65 body text has one line-height, from the theme", () => {
+  const c = css();
+  assert.match(c, /body\{[^}]*line-height:var\(--text-body-leading\)/, "body line-height is hard-coded");
+  assert.match(c, /\.prose\{[^}]*line-height:var\(--text-body-leading\)/, "write-ups use prose's own 1.75");
+  assert.ok(!/\bprose-lg\b/.test(html("/projects/rxcounsel")), "write-up still 18px while its paragraphs are 16px");
+});
+test("#65 titles and headings use the type roles", () => {
+  const tag = (h, re) => (h.match(re) || [""])[0];
+  assert.match(tag(html("/"), /<h1[^>]*>/), /\btype-title\b[^"]*\bsm:type-display\b/);
+  assert.match(tag(html("/404"), /<h1[^>]*>/), /\btype-display\b/);
+  for (const p of ["/projects", "/projects/rxcounsel"]) assert.match(tag(html(p), /<h1[^>]*>/), /\btype-title\b/, `${p} h1`);
+  assert.match(tag(html("/"), /<h2[^>]*>/), /\btype-section\b/);
+  assert.match(tag(html("/projects/rxcounsel"), /<article[^>]*>/), /prose-h2:type-section/);
+  for (const p of PAGES) {
+    assert.ok(!/\b(text-8xl|font-extrabold)\b/.test(html(p)), `${p} has an off-scale title`);
+    for (const h3 of html(p).match(/<h3[^>]*>/g) || []) assert.match(h3, /\btype-heading\b/, `${p}: ${h3}`);
+  }
+  assert.match(tag(html("/projects"), /<h2[^>]*>/), /\btype-heading\b/, "project list title");
+});
+test("#65 type roles read the theme's size tokens (the bridge's --text-* aren't emitted)", () => {
+  const c = css();
+  for (const [role, token] of [["title", "4xl"], ["section", "3xl"], ["heading", "lg"]])
+    assert.match(c, new RegExp(`\\.type-${role}\\{[^}]*font-size:var\\(--font-size-${token}\\)`), `type-${role}`);
+  // type-display sits above the theme scale, so it reads Tailwind's own 6xl, which must stay emitted at runtime
+  assert.match(c, /\.type-display\{[^}]*font-size:var\(--text-6xl\)/, "type-display");
+  assert.match(c, /--text-6xl:3\.75rem/, "--text-6xl is not emitted: the hero name and 404 would fall back to 16px");
+});
+test("#65 back links match 'View all projects', and the hero ring uses a token", () => {
+  const page = html("/projects/rxcounsel");
+  const h = page.slice(page.indexOf("<article"), page.indexOf("</article>")); // the top bar links to /projects too
+  const backs = h.match(/<a href="\/projects"[^>]*>/g);
+  assert.equal(backs.length, 2);
+  for (const a of backs) assert.match(a, /font-semibold[^"]*text-accent|text-accent[^"]*font-semibold/, a);
+  assert.ok(!/text-sm[^"]*text-secondary"[^>]*>\s*<span[^>]*>←/.test(h), "top back link still small and grey");
+  assert.ok(!html("/").includes("ring-[var(--color-accent)]"), "arbitrary ring colour");
+  assert.match(html("/"), /\bring-accent-bg\b/);
+});
+test("timeline entries with no bullets render no empty wrapper", () => {
+  assert.ok(!/<div class="my-2">\s*<\/div>/.test(section(html("/"), "education")), "empty my-2 div in Education");
+});
+test("top bar: section links get the pill's 4px inset, so a hover never touches the glass edge", () => {
+  assert.match(html("/").match(/<span[^>]*data-section-links[^>]*>/)[0], /\bps-1\b/);
+});

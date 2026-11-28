@@ -8,7 +8,7 @@ import { EnvelopeSimpleIcon, LinkedinLogoIcon, MapPinIcon } from "@phosphor-icon
 import { SITE_EMAIL, SITE_LINKEDIN } from "../../config";
 ---
 
-<section id="hero" aria-labelledby="hero-title" data-fade class="grid gap-8 py-16 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-12 sm:py-24">
+<section id="hero" aria-labelledby="hero-title" data-fade class="grid gap-8 pt-16 pb-12 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-12 sm:pt-24">
   <Image
     src={headshot}
     alt="Nathan Yang in his University of Waterloo graduation gown"
@@ -16,10 +16,10 @@ import { SITE_EMAIL, SITE_LINKEDIN } from "../../config";
     sizes="12rem"
     format="webp"
     loading="eager"
-    class="size-40 sm:size-48 rounded-full object-cover object-[center_25%] ring-4 ring-[var(--color-accent)]"
+    class="size-40 sm:size-48 rounded-full object-cover object-[center_25%] ring-4 ring-accent-bg"
   />
   <div>
-    <h1 id="hero-title" class="text-4xl sm:text-6xl font-bold tracking-tight">Nathan Yang</h1>
+    <h1 id="hero-title" class="type-title sm:type-display">Nathan Yang</h1>
     <p class="mt-2 text-lg sm:text-xl text-secondary">Doctor of Pharmacy Student, University of Waterloo · Class of 2027</p>
     <p class="mt-3 inline-flex items-center gap-1.5 text-secondary">
       <Icon icon={MapPinIcon} size="sm" />
