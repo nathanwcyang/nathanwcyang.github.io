@@ -39,7 +39,7 @@ All four are weight 700. The three big ones are tracked tight (-0.025em).
 
 `type-display` is the one size above the theme scale, which stops at 48px. Nathan kept 60px for the name on 2026-11-28.
 
-The roles read the theme's `--font-size-*` tokens. The Astryx Tailwind bridge's `--text-*` names are compile-time only, so `var(--text-4xl)` is empty at runtime.
+`type-title`, `type-section` and `type-heading` read the theme's `--font-size-*` tokens. The Astryx Tailwind bridge's `--text-*` names are compile-time only, so `var(--text-4xl)` is empty at runtime. `type-display` has no theme token to read (the scale stops at `5xl`), so it uses Tailwind's own `--text-6xl` (3.75rem). A test checks the built CSS still defines it.
 
 Other text:
 

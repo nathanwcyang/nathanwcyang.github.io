@@ -279,6 +279,9 @@ test("#65 type roles read the theme's size tokens (the bridge's --text-* aren't 
   const c = css();
   for (const [role, token] of [["title", "4xl"], ["section", "3xl"], ["heading", "lg"]])
     assert.match(c, new RegExp(`\\.type-${role}\\{[^}]*font-size:var\\(--font-size-${token}\\)`), `type-${role}`);
+  // type-display sits above the theme scale, so it reads Tailwind's own 6xl, which must stay emitted at runtime
+  assert.match(c, /\.type-display\{[^}]*font-size:var\(--text-6xl\)/, "type-display");
+  assert.match(c, /--text-6xl:3\.75rem/, "--text-6xl is not emitted: the hero name and 404 would fall back to 16px");
 });
 test("#65 back links match 'View all projects', and the hero ring uses a token", () => {
   const page = html("/projects/rxcounsel");
