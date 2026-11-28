@@ -24,16 +24,16 @@ Tailwind sits alongside Astryx for layout. Astryx's Tailwind bridge (`@astryxdes
 
 ## Text sizes
 
-The theme's base text size is **16px** (`text-size larger`). Astryx's own default is 14px, which suits dense apps more than a CV. The theme scale is 13, 16, 19, 23, 28, 33, 40 and 48px (`sm` to `5xl`).
+The theme's base text size is **15px** (`text-size 15`). Astryx's own default is 14px, which suits dense apps more than a CV. Nathan moved it from 16px to 15px on 2026-11-28: next to LinkedIn and X the site looked zoomed in, and Atkinson's tall lowercase reads big for its size. The theme scale is 13, 15, 18, 22, 26, 31, 37 and 45px (`sm` to `5xl`).
 
 Titles and headings use a **type role**: one class that sets size, line-height, weight and letter-spacing together (`@utility` blocks in `src/styles/global.css`). Tailwind's reset clears Astryx's own heading styles, so every heading takes a role.
 
 | **Role** | **Size** | **Line-height** | **Used for** |
 |---|---|---|---|
 | `type-display` | 60px | 1.1 | Hero name (from 640px wide), 404 |
-| `type-title` | 40px | 1.1 | Page titles (Projects, each project); hero name on phones |
-| `type-section` | 33px | 1.2 | Home section titles, write-up h2s (`prose-h2:type-section`) |
-| `type-heading` | 19px | 1.4 | CV job and degree titles, skill groups, Certifications, project titles in cards and the list |
+| `type-title` | 37px | 1.1 | Page titles (Projects, each project); hero name on phones |
+| `type-section` | 31px | 1.2 | Home section titles, write-up h2s (`prose-h2:type-section`) |
+| `type-heading` | 18px | 1.4 | CV job and degree titles, skill groups, Certifications, project titles in cards and the list |
 
 All four are weight 700. The three big ones are tracked tight (-0.025em).
 
@@ -46,16 +46,16 @@ Other text:
 | **Class** | **Size** | **Used for** |
 |---|---|---|
 | `text-sm` | 13px | Footer, captions, tags, "Key achievements" |
-| body | 16px | Paragraphs, bullets, CV detail lines, dates. Line-height comes from the theme's `--text-body-leading` (1.5), on `body` and in write-ups |
-| `text-lg` → `text-xl` | 19px → 23px | Hero subtitle, 404 message |
+| body | 15px | Paragraphs, bullets, CV detail lines, dates. Line-height comes from the theme's `--text-body-leading` (1.6), on `body` and in write-ups |
+| `text-lg` → `text-xl` | 18px → 22px | Hero subtitle, 404 message |
 
 ## Wide screens
 
-The root font size is `clamp(100%, 1vw, 125%)` (in `src/styles/global.css`). Below 1600px wide it is the visitor's own base size. Past 1600px everything sized in rem (the theme's text sizes, Tailwind's spacing and widths) grows with the window, up to 1.25× at 2000px. So set new widths in rem, not px, or they won't scale with the rest of the page.
+The root font size is `clamp(100%, 0.8333vw, 125%)` (in `src/styles/global.css`). Up to 1920px wide it is the visitor's own base size. Past 1920px everything sized in rem (the theme's text sizes, Tailwind's spacing and widths) grows with the window, up to 1.25× at 2400px. So set new widths in rem, not px, or they won't scale with the rest of the page.
 
-Why 1.25×: 2× looked too zoomed in on a 32″ 4K screen. 1.25× keeps text close to normal size; the trade-off is wider side margins on very wide screens.
+Why 1.25×: 2× looked too zoomed in on a 32″ 4K screen. Why 1920px: from 1600px a full-width Chrome on a 16″ MacBook (1728px) was already 8% bigger than other sites. 1.25× keeps text close to normal size; the trade-off is wider side margins on very wide screens.
 
-Known limit: browser zoom (Cmd +) shrinks the window the page sees, so past 1600px the scaling backs off a little as you zoom. Zooming to 200% on a 3840px screen gives text about 1.9× its normal size, not 2×.
+Known limit: browser zoom (Cmd +) shrinks the window the page sees, so past 1920px the scaling backs off as you zoom. On a screen 2400px or wider, zooming to 200% makes text 1.6× its unzoomed size, not 2×; 250% gets 2×.
 
 ## Weights and italics
 

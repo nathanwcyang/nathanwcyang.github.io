@@ -62,7 +62,7 @@ test("projects: story cards with title and a dimmed image; no description or tag
   const cards = [...s.matchAll(/<a[^>]*data-story-card[^>]*href="\/projects\/([a-z0-9-]+)"|<a[^>]*href="\/projects\/([a-z0-9-]+)"[^>]*data-story-card/g)].map((m) => m[1] ?? m[2]);
   assert.deepEqual(cards, ["rxcounsel"], "one card per project, no repeats");
   assert.ok(s.includes(">RxCounsel<") && !s.includes("AI clinical counselling tool"), "title only, no tagline");
-  assert.match(s, /<img[^>]*class="[^"]*brightness-50/, "image dimmed so the white title stands out");
+  assert.match(s, /<img[^>]*class="[^"]*brightness-40/, "image dimmed to 40% so the white title passes 4.5:1");
   assert.match(s, /<img[^>]*\salt(="")?[\s>]/, "decorative card image: the title names the link");
   assert.ok(!s.includes("saved roughly"), "no description on the card");
   assert.ok(!s.includes(">Pharmacy<"), "no category tag");
@@ -228,12 +228,12 @@ test("fade-up only runs when reduced motion is off", () => {
 });
 
 // Issues #57–#61, from the interface review.
-test("#57 root font scales past 1600px, never below the visitor's base", () => {
-  assert.match(css(), /html\{[^}]*font-size:clamp\(100%,1vw,125%\)/);
+test("#57 root font scales past 1920px, never below the visitor's base", () => {
+  assert.match(css(), /html\{[^}]*font-size:clamp\(100%,\.8333vw,125%\)/);
 });
 test("#58 project write-up is capped at a readable measure", () => {
   const article = html("/projects/rxcounsel").match(/<article[^>]*>/)[0];
-  // 32rem: Atkinson's wide zero makes 65ch about 92 characters, so the cap is in rem (~72 characters at 16px).
+  // 32rem: Atkinson's wide zero makes 65ch about 92 characters, so the cap is in rem (~70–75 characters at 15px).
   assert.match(article, /\bmax-w-lg\b/);
   assert.ok(!article.includes("max-w-[46rem]"), "old 46rem cap still set");
 });

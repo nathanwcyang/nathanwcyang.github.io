@@ -62,15 +62,15 @@
       "source": "dial"
     },
     {
-      "thing": "text-size",
-      "value": "larger",
-      "source": "dial"
-    },
-    {
       "thing": "--color-border",
       "value": "#6b7d8f1f",
       "source": "token",
       "mode": "light"
+    },
+    {
+      "thing": "text-size",
+      "value": "15",
+      "source": "dial"
     }
   ],
   "lifted": [],
