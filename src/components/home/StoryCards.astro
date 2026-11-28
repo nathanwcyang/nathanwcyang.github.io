@@ -28,15 +28,14 @@ const { projects } = Astro.props;
       >
         {image && (
           <>
-            {/* Decorative: the title and tagline already name the link */}
-            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover" />
+            {/* Decorative: the title names the link. Dimmed to half brightness so the white title stands out */}
+            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover brightness-50" />
             {/* Text sits on an arbitrary photo, so it is white over a dark fade rather than a theme colour */}
             <span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></span>
           </>
         )}
         <span data-story-text class="absolute bottom-0 left-0 right-0 block p-5 sm:p-8">
           <h3 class="type-heading text-inherit">{p.data.title}</h3>
-          <p class="text-inherit">{p.data.tagline}</p>
         </span>
       </a>
     );

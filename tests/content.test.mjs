@@ -55,13 +55,14 @@ test("no GitHub, phone number, street address or Maps link anywhere", () => {
   }
 });
 
-test("projects: story cards with title, tagline, image; no description or tag", () => {
+test("projects: story cards with title and a dimmed image; no description or tag", () => {
   const s = flat(section(html("/"), "projects"));
   assert.match(s, /<h2[^>]*>Projects<\/h2>/);
   assert.ok(!s.includes("What I've been working on"), "no subtitle");
   const cards = [...s.matchAll(/<a[^>]*data-story-card[^>]*href="\/projects\/([a-z0-9-]+)"|<a[^>]*href="\/projects\/([a-z0-9-]+)"[^>]*data-story-card/g)].map((m) => m[1] ?? m[2]);
   assert.deepEqual(cards, ["rxcounsel"], "one card per project, no repeats");
-  assert.ok(s.includes(">RxCounsel<") && s.includes("AI clinical counselling tool"), "title and tagline");
+  assert.ok(s.includes(">RxCounsel<") && !s.includes("AI clinical counselling tool"), "title only, no tagline");
+  assert.match(s, /<img[^>]*class="[^"]*brightness-50/, "image dimmed so the white title stands out");
   assert.match(s, /<img[^>]*\salt(="")?[\s>]/, "decorative card image: the title names the link");
   assert.ok(!s.includes("saved roughly"), "no description on the card");
   assert.ok(!s.includes(">Pharmacy<"), "no category tag");
