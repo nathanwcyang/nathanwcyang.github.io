@@ -262,3 +262,21 @@ test("#65 body text has one line-height, from the theme", () => {
   assert.match(c, /\.prose\{[^}]*line-height:var\(--text-body-leading\)/, "write-ups use prose's own 1.75");
   assert.ok(!/\bprose-lg\b/.test(html("/projects/rxcounsel")), "write-up still 18px while its paragraphs are 16px");
 });
+test("#65 titles and headings use the type roles", () => {
+  const tag = (h, re) => (h.match(re) || [""])[0];
+  assert.match(tag(html("/"), /<h1[^>]*>/), /\btype-title\b[^"]*\bsm:type-display\b/);
+  assert.match(tag(html("/404"), /<h1[^>]*>/), /\btype-display\b/);
+  for (const p of ["/projects", "/projects/rxcounsel"]) assert.match(tag(html(p), /<h1[^>]*>/), /\btype-title\b/, `${p} h1`);
+  assert.match(tag(html("/"), /<h2[^>]*>/), /\btype-section\b/);
+  assert.match(tag(html("/projects/rxcounsel"), /<article[^>]*>/), /prose-h2:type-section/);
+  for (const p of PAGES) {
+    assert.ok(!/\b(text-8xl|font-extrabold)\b/.test(html(p)), `${p} has an off-scale title`);
+    for (const h3 of html(p).match(/<h3[^>]*>/g) || []) assert.match(h3, /\btype-heading\b/, `${p}: ${h3}`);
+  }
+  assert.match(tag(html("/projects"), /<h2[^>]*>/), /\btype-heading\b/, "project list title");
+});
+test("#65 type roles read the theme's size tokens (the bridge's --text-* aren't emitted)", () => {
+  const c = css();
+  for (const [role, token] of [["title", "4xl"], ["section", "3xl"], ["heading", "lg"]])
+    assert.match(c, new RegExp(`\\.type-${role}\\{[^}]*font-size:var\\(--font-size-${token}\\)`), `type-${role}`);
+});

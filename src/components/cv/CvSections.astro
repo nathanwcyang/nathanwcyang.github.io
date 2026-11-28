@@ -23,7 +23,7 @@ const cv = (await getEntry("cv", "cv"))!.data;
 
 <Section id="education" title="Education">
   {cv.education.map((e) => <TimeLineElement title={e.title} org={e.org} dates={e.dates} />)}
-  <h3 class="mb-3 mt-2 text-lg font-bold">Certifications</h3>
+  <h3 class="mb-3 mt-2 type-heading">Certifications</h3>
   <ul class="ml-5 list-disc space-y-1">
     {cv.certifications.map((c) => <li>{c}</li>)}
   </ul>
@@ -33,7 +33,7 @@ const cv = (await getEntry("cv", "cv"))!.data;
   <div class="space-y-6">
     {cv.skills.map(({ group, items }) => (
       <div>
-        <h3 class="text-lg font-bold">{group}</h3>
+        <h3 class="type-heading">{group}</h3>
         <ul class="mt-3 flex flex-wrap gap-2">
           {items.map((s) => <li><Tag label={s} /></li>)}
         </ul>

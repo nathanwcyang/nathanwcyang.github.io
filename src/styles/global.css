@@ -34,6 +34,33 @@
   }
 }
 
+/* Type roles: size, line-height, weight and tracking as one decision (docs/design/typography.md).
+   type-display is the one size above the theme scale, which stops at 48px (Nathan, 2026-11-28). */
+@utility type-display {
+  font-size: var(--text-6xl);
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
+}
+@utility type-title {
+  font-size: var(--font-size-4xl);
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
+}
+@utility type-section {
+  font-size: var(--font-size-3xl);
+  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
+}
+@utility type-heading {
+  font-size: var(--font-size-lg);
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

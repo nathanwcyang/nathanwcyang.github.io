@@ -11,11 +11,11 @@ const projects = (await getCollection("projects")).sort((a, b) => b.data.date.va
 
 <BaseLayout title="Projects" current="/projects">
   <section data-fade class="py-16">
-    <h1 class="text-4xl font-bold tracking-tight">Projects</h1>
+    <h1 class="type-title">Projects</h1>
     <p class="mt-2 text-secondary">Pharmacy tools, and the creative work I do outside the white coat.</p>
     <ul class="mt-10 divide-y divide-border">
       {projects.map((p) => (
-        <li data-project={p.id} class="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[4rem_1fr]"><span class="text-secondary tabular-nums">{p.data.date.getUTCFullYear()}</span><div><h2 class="inline-flex items-center gap-2 text-lg font-bold"><Icon icon={CATEGORY[p.data.category].icon} size="sm" color="accent" /><a href={`/projects/${p.id}`} class="hover:underline">{p.data.title}</a></h2><p class="text-secondary">{p.data.description}</p><div class="mt-2"><Tag label={CATEGORY[p.data.category].label} /></div></div></li>
+        <li data-project={p.id} class="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[4rem_1fr]"><span class="text-secondary tabular-nums">{p.data.date.getUTCFullYear()}</span><div><h2 class="inline-flex items-center gap-2 type-heading"><Icon icon={CATEGORY[p.data.category].icon} size="sm" color="accent" /><a href={`/projects/${p.id}`} class="hover:underline">{p.data.title}</a></h2><p class="text-secondary">{p.data.description}</p><div class="mt-2"><Tag label={CATEGORY[p.data.category].label} /></div></div></li>
       ))}
     </ul>
   </section>

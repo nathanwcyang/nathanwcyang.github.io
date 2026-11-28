@@ -24,18 +24,30 @@ Tailwind sits alongside Astryx for layout. Astryx's Tailwind bridge (`@astryxdes
 
 ## Text sizes
 
-The theme's base text size is **16px** (`text-size larger`). Astryx's own default is 14px, which suits dense apps more than a CV. Tailwind's size utilities follow the theme's scale:
+The theme's base text size is **16px** (`text-size larger`). Astryx's own default is 14px, which suits dense apps more than a CV. The theme scale is 13, 16, 19, 23, 28, 33, 40 and 48px (`sm` to `5xl`).
+
+Titles and headings use a **type role**: one class that sets size, line-height, weight and letter-spacing together (`@utility` blocks in `src/styles/global.css`). Tailwind's reset clears Astryx's own heading styles, so every heading takes a role.
+
+| **Role** | **Size** | **Line-height** | **Used for** |
+|---|---|---|---|
+| `type-display` | 60px | 1.1 | Hero name (from 640px wide), 404 |
+| `type-title` | 40px | 1.1 | Page titles (Projects, each project); hero name on phones |
+| `type-section` | 33px | 1.2 | Home section titles, write-up h2s (`prose-h2:type-section`) |
+| `type-heading` | 19px | 1.4 | CV job and degree titles, skill groups, Certifications, project titles in cards and the list |
+
+All four are weight 700. The three big ones are tracked tight (-0.025em).
+
+`type-display` is the one size above the theme scale, which stops at 48px. Nathan kept 60px for the name on 2026-11-28.
+
+The roles read the theme's `--font-size-*` tokens. The Astryx Tailwind bridge's `--text-*` names are compile-time only, so `var(--text-4xl)` is empty at runtime.
+
+Other text:
 
 | **Class** | **Size** | **Used for** |
 |---|---|---|
-| `text-sm` | 13px | Footer, project page date and caption |
-| `text-base` / body | 16px | Paragraphs, bullets, CV detail lines |
-| `text-lg` | 19px | CV job titles, skill groups, hero subtitle |
-| `text-xl` | 23px | Project card titles |
-| `text-3xl` | 33px | Section titles ("Experience", "Projects") |
-| `text-4xl` → `text-6xl` | 40px → hero size | Page titles and the hero name |
-
-Titles stand out by **size and weight only** (700, `tracking-tight` on big ones). Tailwind's reset clears Astryx's own heading styles, so every heading sets its size and weight with classes.
+| `text-sm` | 13px | Footer, captions, tags, "Key achievements" |
+| body | 16px | Paragraphs, bullets, CV detail lines, dates. Line-height comes from the theme's `--text-body-leading` (1.5), on `body` and in write-ups |
+| `text-lg` → `text-xl` | 19px → 23px | Hero subtitle, 404 message |
 
 ## Wide screens
 
@@ -49,7 +61,7 @@ Known limit: browser zoom (Cmd +) shrinks the window the page sees, so past 1600
 
 - **400** body, **700** titles, headings and `<strong>`.
 - **Italic** only for the CV's job type (Co-op, Full-time), emphasis in body text, and pull quotes in write-ups.
-- **Never:** a second font, or weights below 400 for text people need to read.
+- **Never:** a second font, weight 800, or weights below 400 for text people need to read.
 
 ## Colour
 
