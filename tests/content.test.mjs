@@ -293,3 +293,9 @@ test("#65 back links match 'View all projects', and the hero ring uses a token",
   assert.ok(!html("/").includes("ring-[var(--color-accent)]"), "arbitrary ring colour");
   assert.match(html("/"), /\bring-accent-bg\b/);
 });
+test("timeline entries with no bullets render no empty wrapper", () => {
+  assert.ok(!/<div class="my-2">\s*<\/div>/.test(section(html("/"), "education")), "empty my-2 div in Education");
+});
+test("top bar: section links get the pill's 4px inset, so a hover never touches the glass edge", () => {
+  assert.match(html("/").match(/<span[^>]*data-section-links[^>]*>/)[0], /\bps-1\b/);
+});

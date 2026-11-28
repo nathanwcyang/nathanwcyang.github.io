@@ -26,7 +26,8 @@ export function TopBar({ current }: { current?: string }) {
       endContent={
         <>
           {/* Home-page sections: fade away once you scroll down the home page */}
-          <span data-section-links className="hidden sm:flex">
+          {/* ps-1 matches the pill's p-1, so the glass edge clears Experience's hover by 4px */}
+          <span data-section-links className="hidden ps-1 sm:flex">
             {SECTIONS.map((l) => (
               <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.href === current} />
             ))}

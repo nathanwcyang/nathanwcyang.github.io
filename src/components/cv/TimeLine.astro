@@ -18,9 +18,11 @@ const hasAchievements = Astro.slots.has("achievements");
     </div>
     <p class="text-secondary">{location ? `${org} · ${location}` : org}</p>
     {type && <p class="text-secondary italic">{type}</p>}
-    <div class="my-2">
-      <slot />
-    </div>
+    {Astro.slots.has("default") && (
+      <div class="my-2">
+        <slot />
+      </div>
+    )}
     {
       hasAchievements && (
         <div>
