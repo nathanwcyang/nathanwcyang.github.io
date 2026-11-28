@@ -94,7 +94,7 @@
 /* Top bar (src/components/ui/TopBar.tsx): one frosted pill. At the top its glass stretches left over the
    section links; on the home page, scrolling down slides the glass's left edge in to wrap the page links
    + LinkedIn while the sections dissolve along it. Script in BaseLayout.astro sets data-home,
-   data-floating and --links-w. Prototype and motion plans: branch prototype/morphing-navbar. */
+   data-floating and --links-w. Prototype and motion plans: git tag morphing-navbar-prototype. */
 @layer components {
   [data-morph] {
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
