@@ -1,0 +1,73 @@
+---
+// A row of photo cards: the active one is wide, the rest are slivers. Clicking a sliver makes it
+// active; clicking the active card opens its project. Widths and motion are in global.css, the script is below.
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { Button } from "../ui/Button";
+
+interface Props { projects: CollectionEntry<"projects">[] }
+const { projects } = Astro.props;
+---
+
+{projects.length > 1 && (
+  <div class="mb-4 flex justify-end gap-2">
+    <span data-story-prev><Button label="Previous project" icon={ArrowLeftIcon} isIconOnly variant="ghost" /></span>
+    <span data-story-next><Button label="Next project" icon={ArrowRightIcon} isIconOnly variant="ghost" /></span>
+  </div>
+)}
+<div data-story-track class="flex h-80 gap-3 sm:h-100 lg:h-115">
+  {projects.map((p, i) => {
+    const image = p.data.cardImage ?? p.data.heroImage;
+    return (
+      <a
+        data-story-card
+        data-pos={i}
+        href={`/projects/${p.id}`}
+        class:list={["group relative block h-full shrink-0 overflow-hidden rounded-2xl motion-safe:hover:scale-102", image ? "text-white" : "bg-accent-bg text-primary"]}
+      >
+        {image && (
+          <>
+            {/* Decorative: the title names the link. Dimmed to half brightness so the white title stands out */}
+            <Image src={image} alt="" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 700px, 90vw" loading={i === 0 ? "eager" : "lazy"} class="absolute inset-0 h-full w-full object-cover brightness-50" />
+            {/* Text sits on an arbitrary photo, so it is white over a dark fade rather than a theme colour */}
+            <span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true"></span>
+          </>
+        )}
+        <span data-story-text class="absolute bottom-0 left-0 right-0 block p-5 sm:p-8">
+          <h3 class="type-heading text-inherit">{p.data.title}</h3>
+        </span>
+      </a>
+    );
+  })}
+</div>
+
+<script>
+  const track = document.querySelector<HTMLElement>("[data-story-track]");
+  if (track) {
+    const cards = [...track.querySelectorAll<HTMLAnchorElement>("[data-story-card]")];
+    const n = cards.length;
+    let active = 0;
+    const setActive = (k: number) => {
+      active = (k + n) % n;
+      cards.forEach((c, i) => (c.dataset.pos = String((i - active + n) % n)));
+    };
+    cards.forEach((c, i) =>
+      c.addEventListener("click", (e) => {
+        // detail 0 = keyboard or assistive tech: always follow the link
+        if (c.dataset.pos !== "0" && e.detail !== 0) {
+          e.preventDefault();
+          setActive(i);
+        }
+      })
+    );
+    document.querySelector("[data-story-prev] button")?.addEventListener("click", () => setActive(active - 1));
+    document.querySelector("[data-story-next] button")?.addEventListener("click", () => setActive(active + 1));
+    let x = 0, y = 0;
+    track.addEventListener("touchstart", (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y)) setActive(active + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+</script>

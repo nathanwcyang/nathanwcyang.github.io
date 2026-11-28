@@ -193,3 +193,31 @@
     [data-morph][data-floating][data-home] [data-section-links] > :nth-child(3) { transition-delay: 70ms; }
   }
 }
+
+/* Home page story cards (StoryCards.astro, whose script only rewrites data-pos).
+   Position 0 is the wide active card. Only width follows data-pos: cards keep their DOM order so
+   the tab order matches what's on screen, and the chosen card grows in place. */
+@layer components {
+  /* Same curve as the top bar; --ease-out there is scoped to [data-morph] */
+  [data-story-track] { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+  [data-story-card][data-pos="0"] { width: 82%; }
+  [data-story-card][data-pos="1"] { width: 13%; }
+  [data-story-card][data-pos="2"] { width: 5%; }
+  @media (min-width: 640px) {
+    [data-story-card][data-pos="0"] { width: 74%; }
+    [data-story-card][data-pos="1"] { width: 15%; }
+    [data-story-card][data-pos="2"] { width: 8%; }
+  }
+  @media (min-width: 1024px) {
+    [data-story-card][data-pos="0"] { width: 68%; }
+    [data-story-card][data-pos="1"] { width: 12%; }
+  }
+  /* Side cards keep their text in the DOM (opacity only) so each link keeps its name */
+  [data-story-card]:not([data-pos="0"]) [data-story-text] { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-story-card] { transition: width 500ms var(--ease-out), scale 200ms var(--ease-out); }
+    [data-story-text] { transition: opacity 200ms var(--ease-out); }
+    [data-story-card] img { transition: transform 500ms var(--ease-out); }
+    [data-story-card]:not([data-pos="0"]):hover img { transform: scale(1.05); }
+  }
+}

@@ -17,6 +17,8 @@ const projectSchema = ({ image }: { image: ImageFn }) => z.object({
     heroAlt: z.string().optional(),
     // Optional caption under the image on the project page
     heroCaption: z.string().optional(),
+    // Cover for the home card; falls back to heroImage
+    cardImage: image().optional(),
 }).refine((p) => !p.heroImage || p.heroAlt, { message: "heroAlt is required when heroImage is set", path: ["heroAlt"] });
 
 export type ProjectSchema = z.infer<ReturnType<typeof projectSchema>>;

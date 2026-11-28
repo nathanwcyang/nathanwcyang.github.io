@@ -37,7 +37,7 @@ test("hero: photo, name, title, location, email and LinkedIn", () => {
   const h = flat(section(html("/"), "hero"));
   assert.match(h, /<h1[^>]*>Nathan Yang<\/h1>/);
   assert.match(h, /<img[^>]*alt="Nathan Yang[^"]+"/, "photo with alt text");
-  for (const s of ["Doctor of Pharmacy Student", "Based in Mississauga, Ontario", "mailto:nwyang@uwaterloo.ca", "linkedin.com/in/nathanwcyang", ">Email<", ">LinkedIn<"])
+  for (const s of ["Doctor of Pharmacy Student", "Mississauga, ON", "mailto:nwyang@uwaterloo.ca", "linkedin.com/in/nathanwcyang", ">Email<", ">LinkedIn<"])
     assert.ok(h.includes(s), `missing: ${s}`);
   for (const s of [
     "I'm a third-year PharmD student with a background in specialty, community and hospital pharmacy.",
@@ -55,14 +55,18 @@ test("no GitHub, phone number, street address or Maps link anywhere", () => {
   }
 });
 
-test("featured projects: at most 3 cards, RxCounsel first, link to all projects", () => {
+test("projects: story cards with title and a dimmed image; no description or tag", () => {
   const s = flat(section(html("/"), "projects"));
-  const cards = [...s.matchAll(/href="\/projects\/([a-z0-9-]+)"/g)].map((m) => m[1]);
-  assert.ok(cards.length >= 1 && new Set(cards).size <= 3, `expected 1-3 project cards, got ${cards}`);
-  assert.equal(cards[0], "rxcounsel");
-  assert.ok(s.includes(">RxCounsel<") && s.includes("saved roughly 1–1.5 hours a day per pharmacist"), "card title or description");
-  assert.ok(s.includes(">Pharmacy<"), "category tag");
-  assert.ok(!/<img/.test(s), "cards should not show screenshots");
+  assert.match(s, /<h2[^>]*>Projects<\/h2>/);
+  assert.ok(!s.includes("What I've been working on"), "no subtitle");
+  const cards = [...s.matchAll(/<a[^>]*data-story-card[^>]*href="\/projects\/([a-z0-9-]+)"|<a[^>]*href="\/projects\/([a-z0-9-]+)"[^>]*data-story-card/g)].map((m) => m[1] ?? m[2]);
+  assert.deepEqual(cards, ["rxcounsel"], "one card per project, no repeats");
+  assert.ok(s.includes(">RxCounsel<") && !s.includes("AI clinical counselling tool"), "title only, no tagline");
+  assert.match(s, /<img[^>]*class="[^"]*brightness-50/, "image dimmed so the white title stands out");
+  assert.match(s, /<img[^>]*\salt(="")?[\s>]/, "decorative card image: the title names the link");
+  assert.ok(!s.includes("saved roughly"), "no description on the card");
+  assert.ok(!s.includes(">Pharmacy<"), "no category tag");
+  assert.ok(!/<[a-z]+[^>]*data-story-(prev|next)/.test(s), "no arrows with one project");
   assert.match(s, /href="\/projects"[^>]*>[^<]*View all projects/, "View all projects link");
 });
 
