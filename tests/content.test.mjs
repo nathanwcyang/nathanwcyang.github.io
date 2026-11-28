@@ -55,14 +55,17 @@ test("no GitHub, phone number, street address or Maps link anywhere", () => {
   }
 });
 
-test("featured projects: at most 3 cards, RxCounsel first, link to all projects", () => {
+test("projects: story cards with title, tagline, image; no description or tag", () => {
   const s = flat(section(html("/"), "projects"));
-  const cards = [...s.matchAll(/href="\/projects\/([a-z0-9-]+)"/g)].map((m) => m[1]);
-  assert.ok(cards.length >= 1 && new Set(cards).size <= 3, `expected 1-3 project cards, got ${cards}`);
-  assert.equal(cards[0], "rxcounsel");
-  assert.ok(s.includes(">RxCounsel<") && s.includes("saved roughly 1–1.5 hours a day per pharmacist"), "card title or description");
-  assert.ok(s.includes(">Pharmacy<"), "category tag");
-  assert.ok(!/<img/.test(s), "cards should not show screenshots");
+  assert.match(s, /<h2[^>]*>Projects<\/h2>/);
+  assert.ok(s.includes("What I've been working on :)"), "subtitle");
+  const cards = [...s.matchAll(/<a[^>]*data-story-card[^>]*href="\/projects\/([a-z0-9-]+)"|<a[^>]*href="\/projects\/([a-z0-9-]+)"[^>]*data-story-card/g)].map((m) => m[1] ?? m[2]);
+  assert.deepEqual(cards, ["rxcounsel"], "one card per project, no repeats");
+  assert.ok(s.includes(">RxCounsel<") && s.includes("AI clinical counselling tool"), "title and tagline");
+  assert.match(s, /<img[^>]*alt="RxCounsel's input form/, "card image with heroAlt");
+  assert.ok(!s.includes("saved roughly"), "no description on the card");
+  assert.ok(!s.includes(">Pharmacy<"), "no category tag");
+  assert.ok(!/<[a-z]+[^>]*data-story-(prev|next)/.test(s), "no arrows with one project");
   assert.match(s, /href="\/projects"[^>]*>[^<]*View all projects/, "View all projects link");
 });
 
