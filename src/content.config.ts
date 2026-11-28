@@ -17,7 +17,14 @@ const projectSchema = ({ image }: { image: ImageFn }) => z.object({
     heroAlt: z.string().optional(),
     // Optional caption under the image on the project page
     heroCaption: z.string().optional(),
-}).refine((p) => !p.heroImage || p.heroAlt, { message: "heroAlt is required when heroImage is set", path: ["heroAlt"] });
+    // Short line under the title on the home card
+    tagline: z.string(),
+    // Cover for the home card; falls back to heroImage
+    cardImage: image().optional(),
+    // Screen-reader description of cardImage (required with it)
+    cardAlt: z.string().optional(),
+}).refine((p) => !p.heroImage || p.heroAlt, { message: "heroAlt is required when heroImage is set", path: ["heroAlt"] })
+  .refine((p) => !p.cardImage || p.cardAlt, { message: "cardAlt is required when cardImage is set", path: ["cardAlt"] });
 
 export type ProjectSchema = z.infer<ReturnType<typeof projectSchema>>;
 
