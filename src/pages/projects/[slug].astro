@@ -19,9 +19,9 @@ const ogImage = heroImage && (await getImage({ src: heroImage, width: 1200, form
 
 <BaseLayout title={title} description={description} image={ogImage?.src} ogType="article" current="/projects">
   <article data-fade class="prose prose-h2:type-section mx-auto max-w-lg py-16 prose-img:mx-auto">
-    <a href="/projects" class="not-prose text-sm text-secondary hover:underline"><span aria-hidden="true">←</span> All projects</a>
+    <a href="/projects" class="not-prose inline-flex items-center gap-1 font-semibold text-accent no-underline hover:underline"><span aria-hidden="true">←</span> All projects</a>
     <h1 class="type-title mt-4 mb-3!">{title}</h1>
-    <div class="not-prose flex items-center gap-3 text-sm text-secondary">
+    <div class="not-prose flex items-center gap-3 text-secondary">
       <Tag label={CATEGORY[category].label} />
       <span>{date.getUTCFullYear()}</span>
     </div>
@@ -33,6 +33,6 @@ const ogImage = heroImage && (await getImage({ src: heroImage, width: 1200, form
     )}
     <Content />
     <hr />
-    <a href="/projects" class="no-underline"><span aria-hidden="true">←</span> All projects</a>
+    <a href="/projects" class="not-prose inline-flex items-center gap-1 font-semibold text-accent no-underline hover:underline"><span aria-hidden="true">←</span> All projects</a>
   </article>
 </BaseLayout>

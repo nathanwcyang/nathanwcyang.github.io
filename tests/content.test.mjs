@@ -280,3 +280,13 @@ test("#65 type roles read the theme's size tokens (the bridge's --text-* aren't 
   for (const [role, token] of [["title", "4xl"], ["section", "3xl"], ["heading", "lg"]])
     assert.match(c, new RegExp(`\\.type-${role}\\{[^}]*font-size:var\\(--font-size-${token}\\)`), `type-${role}`);
 });
+test("#65 back links match 'View all projects', and the hero ring uses a token", () => {
+  const page = html("/projects/rxcounsel");
+  const h = page.slice(page.indexOf("<article"), page.indexOf("</article>")); // the top bar links to /projects too
+  const backs = h.match(/<a href="\/projects"[^>]*>/g);
+  assert.equal(backs.length, 2);
+  for (const a of backs) assert.match(a, /font-semibold[^"]*text-accent|text-accent[^"]*font-semibold/, a);
+  assert.ok(!/text-sm[^"]*text-secondary"[^>]*>\s*<span[^>]*>←/.test(h), "top back link still small and grey");
+  assert.ok(!html("/").includes("ring-[var(--color-accent)]"), "arbitrary ring colour");
+  assert.match(html("/"), /\bring-accent-bg\b/);
+});
